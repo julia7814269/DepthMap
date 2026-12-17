@@ -106,3 +106,41 @@ void triangulate(Mesh& mesh, const std::vector<int>& indices, int width, int hei
 
     std::cout << "Создано треугольников: " << mesh.triangles.size() << '\n';
 }
+
+void calculateNormals(Mesh& mesh) {
+    // Инициализация нормалей нулями
+    for (auto& v : mesh.vertices) {
+        v.nx = v.ny = v.nz = 0.0f;
+    }
+
+    // Накопление нормалей граней в вершины
+    for (const auto& tri : mesh.triangles) {
+        const Vertex& v0 = mesh.vertices[tri.a];
+        const Vertex& v1 = mesh.vertices[tri.b];
+        const Vertex& v2 = mesh.vertices[tri.c];
+
+        // Вектора ребер
+        float e1x = v1.x - v0.x, e1y = v1.y - v0.y, e1z = v1.z - v0.z;
+        float e2x = v2.x - v0.x, e2y = v2.y - v0.y, e2z = v2.z - v0.z;
+
+        // Векторное произведение (нормаль грани)
+        float nx = e1y * e2z - e1z * e2y;
+        float ny = e1z * e2x - e1x * e2z;
+        float nz = e1x * e2y - e1y * e2x;
+
+        mesh.vertices[tri.a].nx += nx; mesh.vertices[tri.a].ny += ny; mesh.vertices[tri.a].nz += nz;
+        mesh.vertices[tri.b].nx += nx; mesh.vertices[tri.b].ny += ny; mesh.vertices[tri.b].nz += nz;
+        mesh.vertices[tri.c].nx += nx; mesh.vertices[tri.c].ny += ny; mesh.vertices[tri.c].nz += nz;
+    }
+
+    // Нормализация нормалей вершин
+    for (auto& v : mesh.vertices) {
+        float len = std::sqrt(v.nx * v.nx + v.ny * v.ny + v.nz * v.nz);
+        if (len > 0.0f) {
+            v.nx /= len; v.ny /= len; v.nz /= len;
+        }
+        else {
+            v.ny = 1.0f; // Нормаль по умолчанию вверх
+        }
+    }
+}

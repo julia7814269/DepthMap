@@ -7,6 +7,7 @@
 // Структура для вершины полигона
 struct Vertex {
     float x, y, z;
+    float nx, ny, nz; // Нормали вершин
     float depth;
 };
 // Стругтура треугольника 
@@ -27,3 +28,5 @@ void triangulate(
     int width,
     int height
 );
+// Функция расчёта нормалей 
+void calculateNormals(Mesh& mesh); 

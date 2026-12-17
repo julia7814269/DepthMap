@@ -3,5 +3,7 @@
 #include "Mesh.h"
 #include <string>
 
-// Объявление функции экспорта 
+// Объявление функций экспорта 
 void exportOBJ(const Mesh& mesh, const std::string& filename);
+void exportPLY(const Mesh& mesh, const std::string& filename);
+void exportSTL(const Mesh& mesh, const std::string& filename);
