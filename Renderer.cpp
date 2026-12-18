@@ -49,8 +49,8 @@ const char* fragmentShader = R"(
     uniform vec3 lightColor;
     uniform vec3 viewPos;
     uniform int modelType;     
-    const float ROUGHNESS = 0.35;
-    const float SHININESS = 48.0;
+    const float ROUGHNESS = 0.9;
+    const float SHININESS = 90.0;
 
     void main() {
         vec3 norm = normalize(Normal);
@@ -76,7 +76,7 @@ const char* fragmentShader = R"(
             finalColor += diff * lightColor + spec * lightColor;
         }
        else if (modelType == 3) { // Модель Торренса-Сперроу 
-            vec3 F0 = vec3(0.04); // Базовое отражение Френеля для диэлектриков
+            vec3 F0 = vec3(0.12); // Базовое отражение Френеля для диэлектриков
             vec3 H = normalize(L + V); // Вектор полуугла
             
             // Функция распределения микрограней (GGX)
