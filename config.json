@@ -2,7 +2,7 @@
   "input_file": "DepthMap_10.dat",
   "output_file": "DepthMap_10.stl",
   "output_format": "stl",
-  "reflection_model": "lambert",
+  "reflection_model": "blinn-phong",
   "save_bmp": true,
   "light": {
     "dir_x": 0.5,
